@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "postinstall": "pnpm --dir kit install --frozen-lockfile --ignore-workspace",
     "dev": "vite",
-    "build": "node scripts/check-styling.mjs && node scripts/make-icons.mjs && vite build",
+    "build": "node scripts/check-styling.mjs && node scripts/make-icons.mjs && node kit/build-assets.mjs && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",

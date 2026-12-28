@@ -1,0 +1,11 @@
+{
+  "name": "wardrobe-kit",
+  "private": true,
+  "type": "module",
+  "description": "Three.js for the game, and what makes its people, clothes and places. It has a lockfile of its own.",
+  "dependencies": {
+    "@types/three": "0.188.0",
+    "sharp": "0.35.6",
+    "three": "0.188.0"
+  }
+}

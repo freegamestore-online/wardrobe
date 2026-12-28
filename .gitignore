@@ -6,3 +6,6 @@ dist
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# Made by the build from free sources (web/kit)
+web/public/kit

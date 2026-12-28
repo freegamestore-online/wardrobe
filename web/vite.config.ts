@@ -1,10 +1,13 @@
 /// <reference types="vitest/config" />
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  // Three.js comes with the kit, see kit/package.json.
+  resolve: { alias: { three: fileURLToPath(new URL("./kit/node_modules/three", import.meta.url)) } },
   plugins: [
     react(),
     tailwindcss(),
@@ -12,8 +15,15 @@ export default defineConfig({
       registerType: "autoUpdate",
       workbox: {
         globPatterns: ["**/*.{js,css,html,png,svg,ico,woff2,wasm,json}"],
+        // People, clothes and places are many and big: each is kept the first time it is used.
+        globIgnores: ["**/node_modules/**/*", "kit/**"],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }: { url: URL; sameOrigin: boolean }) => sameOrigin && url.pathname.startsWith("/kit/"),
+            handler: "CacheFirst",
+            options: { cacheName: "kit-1", expiration: { maxEntries: 400, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: "CacheFirst",
