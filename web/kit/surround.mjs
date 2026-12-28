@@ -35,7 +35,7 @@ export async function surround(sharp, file, out, ex) {
   }
   const q = shrink(s, 128, 64), f = new Float32Array(128 * 64 * 4).fill(1);
   for (let i = 0; i < 128 * 64; i++) for (let c = 0; c < 3; c++) f[i * 4 + c] = q.d[i * 3 + c] * ex;
-  fs.writeFileSync(`${out}.light`, Buffer.from(f.buffer));
+  fs.writeFileSync(`${out}.bin`, Buffer.from(f.buffer));
   // Lens blur in real light, so lamps turn into soft discs. Less under the feet than far away.
   const R = 5, im = Buffer.alloc(W * H * 3), pts = [], top = 14 / ex, tone = (x) => Math.min(1, (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14));
   for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) if (i * i + j * j <= R * R + 1) pts.push([i / R, j / R]);

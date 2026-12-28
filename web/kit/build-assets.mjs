@@ -49,7 +49,7 @@ function write(name, meta, a) {
   }
   const j = Buffer.from(JSON.stringify({ meta, arrays })), head = Buffer.alloc((8 + j.length + 3) & ~3);
   head.write("MHP1"); head.writeUInt32LE(j.length, 4); j.copy(head, 8);
-  fs.writeFileSync(`${OUT}${name}.pack`, zlib.gzipSync(Buffer.concat([head, ...bufs]), { level: 9 }));
+  fs.writeFileSync(`${OUT}${name}.bin`, zlib.gzipSync(Buffer.concat([head, ...bufs]), { level: 9 }));
 }
 // Of all the shapes a body can take, only grown-ups and what the sliders use.
 const t = read("targets.pack"), all = t.meta.targets, keep = Object.keys(all).filter((n) => !/child|baby|stomach-pregnant/.test(n) && !(/^breast\/female.*firmness/.test(n) && !/averagefirmness/.test(n)) && !(n.startsWith("expression") && !/caucasian\/(eye-|eyebrows-|mouth-(corner-puller|open|parling|pursing|elevation|part-later))/.test(n)));
@@ -65,7 +65,7 @@ for (const g of book.sliders) for (const s of g.sliders) {
 }
 for (const [list, kind] of [["outfits", "outfit"], ["shoes", "shoes"], ["hats", "hat"]]) for (const { id, material: m } of book[list]) about[`${kind}_${id}`] = { diffuse: m.diffuse, dye: m.dye, solid: m.solid, normal: m.normal, color: m.color, alpha: m.alpha };
 fs.writeFileSync(`${OUT}fines.json`, JSON.stringify(fines)); fs.writeFileSync(`${OUT}about.json`, JSON.stringify(about));
-for (const [n, b] of files) if (/^proxies\/(eyes|eyebrows|eyelashes|hair|outfit|shoes|hat)_/.test(n) && !/shoes05/.test(n)) fs.writeFileSync(OUT + n.slice(8), b);
+for (const [n, b] of files) if (/^proxies\/(eyes|eyebrows|eyelashes|hair|outfit|shoes|hat)_/.test(n) && !/shoes05/.test(n)) fs.writeFileSync(OUT + n.slice(8).replace(/\.pack$/, ".bin"), b);
 // Shoes 05 and 06 carry a maker's marks. Neither goes in, and what is made from 06 below has them painted over.
 const pictures = [...files.keys()].filter((n) => /^textures\/(skin_.*_bare|eyes_|eyebrows_|eyelashes_|outfit_)/.test(n) && !/shoes0[56]\./.test(n));
 await each(pictures, 4, async (n) => {
