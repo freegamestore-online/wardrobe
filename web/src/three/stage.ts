@@ -114,7 +114,7 @@ export class Stage {
     if (w.friend) {
       if (!this.pal) { this.pal = await this.actor(); return true; }
       if (this.palId !== w.friend.id) { this.pal.p.group.visible = false; this.dirty = true; }
-      if (await this.act(this.pal, w.friend.look, w.friend.worn, w.pose === "peace" ? "wave" : "easy", "smile", w.pose === "selfie" ? 2 : 1)) return true;
+      if (await this.act(this.pal, w.friend.look, w.friend.worn, "easy", "smile", w.pose === "selfie" ? 2 : 1)) return true;
       this.palId = w.friend.id;
     }
     const seen = !!w.friend;
@@ -162,9 +162,9 @@ export class Stage {
       stand(p.bones, s); a.lid = feel(p.bones, mood);
       for (const n of BREATH) a.calm.set(n, p.bones.by[n]!.quaternion.clone());
       // One person stands in the middle. With a friend both step aside and turn to each other a little.
-      // In a selfie the friend is on the side away from the arm that holds the phone.
-      const two = !!this.want?.friend, close = pose === "selfie" || side === 2, x = close ? (side ? 1.95 : two ? -1.75 : 0) : side ? -2.75 : two ? 2.55 : 0;
-      a.p.group.userData = { turn: (s.turn ?? 0) + (two ? (side ? 0.22 : -0.18) * (close ? -1 : 1) : 0) };
+      // The friend is on the side away from the arm that waves or holds the phone.
+      const two = !!this.want?.friend, close = pose === "selfie" || side === 2, x = side ? (close ? 1.95 : 2.75) : two ? (close ? -1.75 : -2.55) : 0;
+      a.p.group.userData = { turn: (s.turn ?? 0) + (two ? (side ? -0.22 : 0.18) : 0) };
       g.position.set(x, 0, side ? -0.7 : 0);
       g.rotation.y = 0; g.updateMatrixWorld(true); g.position.y = -p.floor;
       p.adorn(a.worn!.filter((t) => ["hat", "bag", "extra"].includes(kind(t.kind).slot)));

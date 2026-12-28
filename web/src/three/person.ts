@@ -121,6 +121,8 @@ export class Person {
       if (!into && !R?.tuck) hem = Math.max(span(t)[0], R?.layers[0]!.low ?? -99);
       const cut = hem < 1.6 ? hem + (B?.waist !== undefined ? 0.15 : 0.35) : 99, boot = shoes && !B?.wide ? Math.max(...RECIPES[shoes.kind]!.layers.filter((l) => l.puff && l.puff > 0.1 && l.mesh === "body").map((l) => l.high!), -99) : -99;
       const b = await add("bottom", B ?? UNDER.bottom, low ?? null, (l) => ({ high: Math.min(cut, l.high ?? 99), low: Math.max(boot - 0.25, l.low ?? -99) }));
+      // Under a top that hangs loose the waistband lies flat, so it never shows through the hem.
+      if (hem < 1.6) for (const [, p] of b) if (typeof p.puff !== "number") for (let i = 0; i < p.puff.length; i++) p.puff[i]! -= 0.13 * Math.min(1, Math.max(0, (p.cloth.rest![i * 3 + 1]! - hem + 0.2) * 4));
       leg = boot > -99 ? 99 : Math.max(span(b)[0], B?.layers[0]!.low ?? -99);
       if (!low) leg = 99;
     }
