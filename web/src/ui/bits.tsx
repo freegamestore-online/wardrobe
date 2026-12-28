@@ -42,6 +42,8 @@ export function useSize<T extends HTMLElement>() {
 /** Shows as many things as fit, and arrows to the rest, so nothing ever scrolls. `at` is the one that should be in sight. */
 export function Pages<T>({ of, w, h, at = -1, most = 99, words, children, className = "min-h-0 flex-1" }: { of: readonly T[]; w: number; h: number; at?: number; most?: number; words: readonly [string, string]; children: (x: T, i: number) => ReactNode; className?: string }) {
   const [ref, box] = useSize<HTMLDivElement>(), [page, setPage] = useState(0), GAP = 6, ARROW = 44;
+  // On a tablet the pictures get bigger instead of leaving the room empty.
+  if (box.w > 560 && h > 60) { w *= 1.6; h *= 1.6; }
   const fit = (width: number) => Math.max(1, Math.min(most, Math.floor((width + GAP) / (w + GAP))));
   const rows = Math.max(1, Math.floor((box.h + GAP) / (h + GAP))), strip = rows === 1;
   // On a strip the arrows sit at the ends. On a grid they get a row of their own.
@@ -78,9 +80,9 @@ export function Shot({ of, className = "" }: { of: Subject; className?: string }
     return have ? undefined : studio.ask(of, setUrl);
     // The name says everything about the picture.
   }, [key]);
-  if (url) return <img src={url} alt="" draggable={false} className={`min-h-0 object-contain ${className}`} />;
+  if (url) return <img src={url} alt="" draggable={false} className={`min-h-0 rounded-lg bg-shelf object-contain ${className}`} />;
   return (
-    <span className={`grid min-h-0 place-items-center ${className}`}>
+    <span className={`grid min-h-0 place-items-center rounded-lg bg-shelf ${className}`}>
       {/* dynamic: the colour of the thing, until its picture is there */}
       <span className="size-6 animate-pulse rounded-full border border-line" style={{ background: "thing" in of ? COLORS[of.thing.color].main : of.look.hairColor }} />
     </span>

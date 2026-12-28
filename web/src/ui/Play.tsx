@@ -50,7 +50,7 @@ export function Play({ save: s, fresh, l, saved, sound }: { save: S.Save; fresh:
   /** A slider changes the look many times a second. The game is kept once it rests. */
   const looked = (look: S.Save["look"]) => { s.look = look; redraw(); clearTimeout(slow.current); slow.current = window.setTimeout(() => saved(s), 400); };
   useEffect(() => () => { clearTimeout(slow.current); saved(s); }, [s, saved]);
-  const go = (t: Tab) => { sound("tap"); setTab(t); setZoom(null); setOffer(-1); setDeal(false); setPic(null); setSure(false); if (t !== "out" && t !== "wardrobe") { setThere(null); setGoal(null); } if (t === "wardrobe") setThere(null); };
+  const go = (t: Tab) => { sound("tap"); view.current?.stage.face(); setTab(t); setZoom(null); setOffer(-1); setDeal(false); setPic(null); setSure(false); if (t !== "out" && t !== "wardrobe") { setThere(null); setGoal(null); } if (t === "wardrobe") setThere(null); };
 
   /* What the stage shows */
   const o = offer >= 0 ? s.stock[shop][offer] : undefined, snap = s.photos.find((p) => p.id === pic);
@@ -172,7 +172,7 @@ export function Play({ save: s, fresh, l, saved, sound }: { save: S.Save; fresh:
     const r = RACKS[rack]!, mine = s.items.filter((i) => r.slots.includes(kind(i.kind).slot)).sort((a, b) => r.slots.indexOf(kind(a.kind).slot) - r.slots.indexOf(kind(b.kind).slot) || b.id - a.id);
     panel = (
       <>
-        <div className="flex h-[44px] shrink-0 gap-0.5">{RACKS.map((x, i) => <Chip key={x.id} on={i === rack} className="!text-[12px]" onClick={() => { sound("tap"); setRack(i); setZoom(null); if (x.slots[0]) setSlot(x.slots[0]); }}>{x.name[l]}</Chip>)}</div>
+        <div className="flex h-[44px] shrink-0 gap-0.5">{RACKS.map((x, i) => <Chip key={x.id} on={i === rack} className="!px-0 !text-[11px] sm:!text-[13px]" onClick={() => { sound("tap"); setRack(i); setZoom(null); if (x.slots[0]) setSlot(x.slots[0]); }}>{x.name[l]}</Chip>)}</div>
         {r.id === "outfits" ? (
           <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-1.5">
             {Array.from({ length: OUTFITS }, (_, i) => {
@@ -210,7 +210,7 @@ export function Play({ save: s, fresh, l, saved, sound }: { save: S.Save; fresh:
       <>
         <div className="flex h-[44px] shrink-0 gap-1.5">
           <Chip on={how.selfie} onClick={() => set({ selfie: true })}>{w("selfie")}</Chip><Chip on={!how.selfie} onClick={() => set({ selfie: false })}>{w("full")}</Chip>
-          <Btn className="!px-3 !text-[13px]" onClick={() => { sound("tap"); setThere(null); setGoal(null); setZoom(null); }}>{w("home")}</Btn>
+          <Btn icon="home" className="shrink-0 !px-3 !text-[13px] whitespace-nowrap" onClick={() => { sound("tap"); setThere(null); setGoal(null); setZoom(null); }}>{w("home")}</Btn>
         </div>
         <div className="flex h-[44px] shrink-0 gap-1.5">{(["pose", "face", "friend"] as const).filter((x) => x !== "pose" || !how.selfie).map((x) => <Chip key={x} on={knob === x || (how.selfie && knob === "pose" && x === "face")} onClick={() => { sound("tap"); setKnob(x); }}>{w(x)}</Chip>)}</div>
         {knob === "friend" ? <Pages key="friends" of={[null, ...FRIENDS]} at={how.friend ? FRIENDS.findIndex((x) => x.id === how.friend) + 1 : 0} w={62} h={62} most={5} words={words}>{(f) => (
@@ -264,7 +264,7 @@ export function Play({ save: s, fresh, l, saved, sound }: { save: S.Save; fresh:
     <div className="absolute inset-0 flex flex-col landscape:flex-row">
       <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden bg-line">
         <Window l={l} opened={opened} />
-        {snap && picUrl && <img src={picUrl} alt="" className="absolute inset-0 size-full bg-ink object-contain" />}
+        {snap && picUrl && <img src={picUrl} alt="" className="absolute inset-0 size-full bg-panel object-contain" />}
         {!snap && <button type="button" aria-label={w("face")} onClick={() => { sound("tap"); setZoom(wish.view === "face" ? "full" : wish.view === "full" ? "upper" : "face"); }} className={`absolute right-2 bottom-2 grid size-[44px] place-items-center rounded-full bg-paper text-accent ${there && how.selfie ? "hidden" : ""}`}><Icon of="zoom" /></button>}
         {flash && <div className="absolute inset-0 animate-fgs-fade bg-paper" />}
         <p aria-live="polite" className={`pointer-events-none absolute inset-x-3 top-3 mx-auto w-fit max-w-[90%] rounded-2xl bg-paper px-4 py-2 text-center text-[15px] leading-snug font-bold text-ink ${toast ? "" : "invisible"}`}>{toast}</p>
@@ -272,7 +272,7 @@ export function Play({ save: s, fresh, l, saved, sound }: { save: S.Save; fresh:
       <div className="flex min-h-0 shrink-0 flex-col bg-panel portrait:w-full landscape:w-[min(46%,390px)]">
         <div className={`flex min-h-0 flex-col gap-1.5 p-2 landscape:flex-1 ${tab === "home" ? "" : "portrait:h-[clamp(236px,40dvh,440px)]"}`}>{panel}</div>
         <nav className="flex h-[52px] shrink-0 border-t border-line">
-          {TABS.map(([t, icon]) => <button key={t} type="button" aria-current={tab === t ? "page" : undefined} onClick={() => go(t)} className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-none font-bold ${tab === t ? "text-accent" : "text-muted"}`}><Icon of={icon} />{w(t)}</button>)}
+          {TABS.map(([t, icon]) => <button key={t} type="button" aria-current={tab === t ? "page" : undefined} onClick={() => go(t)} className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-none font-bold ${tab === t ? "text-accent" : "text-muted"}`}><Icon of={icon} />{t === "home" ? (l ? "Home" : "首页") : w(t)}</button>)}
         </nav>
       </div>
       <GameModal open={!!say} onClose={closeSay} title={say?.of === "welcome" ? w("welcome") : say?.of === "morning" ? w("morning") : say ? w("lvUp", say.level) : ""}>
