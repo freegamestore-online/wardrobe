@@ -151,7 +151,7 @@ export function onHead(id: KindId, color: ColorId, w: Wearer): { g: Group; lid?:
     add(g, new SphereGeometry(0.075, 12, 8).scale(1, 0.5, 1), cotton, V(...point(way(0, Math.PI / 2 - 0.02), 0.09, 0.12)));
     const peak = (off: number) => grid(40, 10, false, (u, v) => { const a = (u - 0.5) * 2.1, s = Math.cos((u - 0.5) * Math.PI) ** 0.55, base = point(way(a, rim(a, f, b)), 0.07, 0.12), out = v * 1.25 * s; return [base[0] * (1 + out * 0.1), base[1] + off - out * 0.13 - (base[0] * base[0]) * 0.16 * v - 0.03 * v * v, base[2] + out * (1 - 0.05 * v)]; }, [14, 6]);
     add(g, peak(0.025), cotton); add(g, peak(-0.025), cotton);
-    return { g, lid: lidAt(f, b, 0.14) };
+    return { g, lid: lidAt(f, b, -0.04) };
   }
   if (id === "sunhat" || id === "fedora") {
     const felt = id === "fedora", f = felt ? 0.44 : 0.5, b = felt ? 0.14 : 0.2, straw = felt ? cloth(lift(main, 1.35), "leather", 0.97, 0.35) : cloth(color === "yellow" ? "#f0d9a4" : lift(main, 1.5), "straw", 0.85, 3), R = felt ? 0.75 : 1.55;
