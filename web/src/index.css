@@ -10,6 +10,7 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-shelf: var(--shelf);
   --color-accent: var(--accent);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -25,6 +26,7 @@
   --ink: #43292f;
   --muted: #7d6167;
   --line: #edcfc3;
+  --shelf: #f1e7df;
   --success: #2c8a57;
   --warning: #a8690c;
   --danger: #c0304c;
@@ -42,6 +44,7 @@
   --ink: #fff3ea;
   --muted: #cbb3b8;
   --line: #5a4657;
+  --shelf: #cfc4c2;
   --success: #6cce96;
   --warning: #f0ae45;
   --danger: #ff93a6;
@@ -58,6 +61,7 @@
     --ink: #fff3ea;
     --muted: #cbb3b8;
     --line: #5a4657;
+    --shelf: #cfc4c2;
     --success: #6cce96;
     --warning: #f0ae45;
     --danger: #ff93a6;
@@ -85,22 +89,5 @@
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
-  }
-}
-
-/*
- * On an iPhone or iPad opened from the Home Screen, the shell's own height can
- * put the top bar under the clock and leave a blank strip below. So the shell
- * fills the space it is given and keeps clear of the clock, notch and home bar.
- */
-@layer utilities {
-  #root > div:first-of-type {
-    height: auto;
-    width: auto;
-    padding-left: env(safe-area-inset-left, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
-  }
-  #root > div:first-of-type > div:first-child {
-    padding-top: env(safe-area-inset-top, 0px);
   }
 }

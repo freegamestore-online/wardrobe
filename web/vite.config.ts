@@ -24,24 +24,7 @@ export default defineConfig({
             handler: "CacheFirst",
             options: { cacheName: "kit-1", expiration: { maxEntries: 400, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
           },
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: "CacheFirst",
-            options: {
-              cacheName: "google-fonts-stylesheets",
-              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: "CacheFirst",
-            options: {
-              cacheName: "google-fonts-webfonts",
-              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
+          // The fonts are left to the browser. The page may load them, but the worker may not, so catching them here would lose them.
         ],
       },
       // `min_viewport_width` is a FreeGameStore field, not a standard manifest
@@ -49,7 +32,7 @@ export default defineConfig({
       manifest: {
         name: "Wardrobe",
         short_name: "Wardrobe",
-        description: "Shop for clothes, dress up from your wardrobe, go out and take photos. Free forever.",
+        description: "Shop for clothes, dress up in 3D, go out and take photos. Free forever.",
         start_url: "/",
         display: "standalone",
         background_color: "#fffaf3",

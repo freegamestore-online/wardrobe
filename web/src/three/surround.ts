@@ -24,6 +24,7 @@ export class Surround {
   private env: WebGLRenderTarget | null = null;
   private feet: ShaderMaterial;
   private readonly floor = new ShadowMaterial({ opacity: 0.4 });
+  private readonly mid = { value: new Vector2() };
   private spot: Spot | null = null;
 
   constructor(readonly gl: WebGLRenderer, readonly scene: Scene, shadow = 2048) {
@@ -48,6 +49,12 @@ export class Surround {
     const l = this.lamp;
     l.castShadow = true; l.shadow.mapSize.set(shadow, shadow); l.shadow.bias = -0.0006; l.shadow.normalBias = 0.05;
     Object.assign(l.shadow.camera, { left: -7, right: 7, top: 11, bottom: -11, near: 5, far: 70 });
+    // The photo is no flat floor, so a shadow may only fall near the feet. Further off it fades away.
+    this.floor.onBeforeCompile = (s) => {
+      s.uniforms.mid = this.mid;
+      s.vertexShader = s.vertexShader.replace("void main() {", "varying vec2 vAt; void main() { vAt = (modelMatrix * vec4(position, 1.0)).xz;");
+      s.fragmentShader = s.fragmentShader.replace("void main() {", "uniform vec2 mid; varying vec2 vAt; void main() {").replace("opacity * (", "opacity * (1.0 - smoothstep(1.0, 6.5, length(vAt - mid))) * (");
+    };
     const floor = new Mesh(new PlaneGeometry(60, 60), this.floor);
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.renderOrder = -9;
     // Where the soles press on the floor no light gets in.
@@ -100,6 +107,7 @@ export class Surround {
     const d = cam.getWorldDirection(new Vector3()), u = this.back.uniforms, w = Math.tan(((this.spot?.wide ?? 62) * Math.PI) / 360);
     (u.look!.value as Vector3).set(Math.asin(d.y) + ((this.spot?.lift ?? 0) * Math.PI) / 180, Math.atan2(-d.x, -d.z) - (this.spot?.yaw ?? 0), 0);
     (u.size!.value as Vector2).set(w * cam.aspect, w);
+    this.mid.value.set((a.x + b.x + c.x + e.x) / 4, (a.z + b.z + c.z + e.z) / 4);
     (this.feet.uniforms.a!.value as Vector3).set(a.x, a.z, 0); (this.feet.uniforms.b!.value as Vector3).set(b.x, b.z, 0);
     (this.feet.uniforms.c!.value as Vector3).set(c.x, c.z, 0); (this.feet.uniforms.d!.value as Vector3).set(e.x, e.z, 0);
   }

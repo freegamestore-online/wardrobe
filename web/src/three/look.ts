@@ -54,7 +54,7 @@ export function airy<T extends Material>(m: T, kind: Kind): T {
           r.directDiffuse += wrap*wrap * l.color * BRDF_Lambert(mat.diffuseColor);
           float streak = dot(mat.diffuseColor, vec3(0.33)) / (dot(diffuse, vec3(0.33)) + 0.001);
           vec3 t = normalize(vStrand), h = normalize(l.direction + v); float lit = clamp(d*1.4 + 0.25, 0.0, 1.0);
-          r.directSpecular += lit * l.color * (band(normalize(t + n*0.10), h, 120.0)*0.022 + band(normalize(t - n*0.12), h, 22.0)*0.13*(diffuse*0.8+0.02)) * clamp(streak*1.5 - 0.3, 0.0, 1.0);
+          r.directSpecular += lit * l.color * (band(normalize(t + n*0.10), h, 120.0)*0.034 + band(normalize(t - n*0.12), h, 22.0)*0.13*(diffuse*0.8+0.075)) * clamp(streak*1.5 - 0.3, 0.0, 1.0);
         }
         #define RE_Direct hairDirect`);
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 strand; varying vec3 vStrand;").replace("#include <skinnormal_vertex>", "#include <skinnormal_vertex>\n vec3 st = strand.xyz;\n#ifdef USE_SKINNING\n st = (skinMatrix * vec4(st, 0.0)).xyz;\n#endif\n vStrand = normalize((modelViewMatrix * vec4(st, 0.0)).xyz);");
