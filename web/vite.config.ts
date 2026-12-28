@@ -34,22 +34,18 @@ export default defineConfig({
           },
         ],
       },
-      // `min_viewport_width` is a FreeGameStore-specific compliance field
-      // (read by @freegamestore/compliance viewport-support check), not a
-      // standard PWA manifest member — vite-plugin-pwa's ManifestOptions
-      // type rejects it, so we widen the type to allow the extra key. The
-      // field passes through to the emitted manifest.webmanifest; browsers
-      // ignore unknown members.
+      // `min_viewport_width` is a FreeGameStore field, not a standard manifest
+      // member, so the type is widened to let it through.
       manifest: {
         name: "Wardrobe",
         short_name: "Wardrobe",
-        description: "Wardrobe — free forever",
+        description: "Shop for clothes, dress up from your wardrobe, go out and take photos. Free forever.",
         start_url: "/",
         display: "standalone",
-        background_color: "#0f0f0f",
-        theme_color: "#2563eb",
+        background_color: "#fffaf3",
+        theme_color: "#c0304c",
         orientation: "any",
-        min_viewport_width: 360,
+        min_viewport_width: 320,
         icons: [
           { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
           { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },

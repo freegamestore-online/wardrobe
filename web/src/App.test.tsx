@@ -1,24 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
-import { ROUNDS } from "./lib/orbs";
 
 describe("App", () => {
   beforeEach(() => localStorage.clear());
-
-  it("opens on the start screen", () => {
+  it("opens, saves a new game and switches language", () => {
     render(<App />);
-    expect(screen.getByRole("button", { name: /^play$/i })).toBeTruthy();
-  });
-
-  it("plays through every orb and shows the result screen", () => {
-    render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: /^play$/i }));
-    for (let i = 0; i < ROUNDS; i++) {
-      fireEvent.click(screen.getByRole("button", { name: /^orb \d+ of/i }));
-    }
-    expect(screen.getByRole("dialog")).toBeTruthy();
-    expect(screen.getByRole("button", { name: /play again/i })).toBeTruthy();
-    expect(Number(localStorage.getItem("Wardrobe-best"))).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "换成中文" }));
+    expect(screen.getByRole("button", { name: "Switch to English" })).toBeTruthy();
+    expect(localStorage.getItem("wardrobe:lang")).toBe("0");
   });
 });

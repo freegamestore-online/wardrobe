@@ -1,10 +1,9 @@
 @import "tailwindcss";
 @import "@freegamestore/games/theme.css";
 
-/* Tailwind scans the games SDK build for its class names (@freegamestore/games). */
+/* Tailwind scans the games SDK build for its class names. */
 @source "../node_modules/@freegamestore/games/dist";
 
-/* Token utilities: bg-panel, text-ink, text-muted, border-line, text-accent, text-danger, … */
 @theme inline {
   --color-paper: var(--paper);
   --color-panel: var(--panel);
@@ -15,90 +14,93 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --font-display: "Fraunces", serif;
+  --font-display: "Fraunces", "Manrope", system-ui, sans-serif;
 }
 
-/* Fonts loaded via <link> in index.html (Manrope + Fraunces from Google Fonts) */
-
 :root {
-  /* Neutrals */
-  --paper: #ffffff;
-  --ink: #1a1a1a;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --line-strong: #d1d5db;
-  --panel: #f9fafb;
-
-  /* Status */
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
-
-  /* Accent */
-  --accent: #2563eb;
-  --accent-soft: #eff6ff;
-
-  /* Layout */
-  --radius: 1.25rem;
-
-  /* Game background (required by the brand-tokens check) */
-  --bg: #ffffff;
-
-  /* Fonts */
+  color-scheme: light;
+  --bg: #fffaf3;
+  --paper: #fffaf3;
+  --panel: #fff1e9;
+  --ink: #43292f;
+  --muted: #7d6167;
+  --line: #edcfc3;
+  --success: #2c8a57;
+  --warning: #a8690c;
+  --danger: #c0304c;
+  --accent: #c0304c;
+  --accent-soft: #ffe0e0;
+  --radius: 1rem;
   font-family: "Manrope", system-ui, sans-serif;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #2b2130;
+  --paper: #2b2130;
+  --panel: #382b3a;
+  --ink: #fff3ea;
+  --muted: #cbb3b8;
+  --line: #5a4657;
+  --success: #6cce96;
+  --warning: #f0ae45;
+  --danger: #ff93a6;
+  --accent: #ff93a6;
+  --accent-soft: #54303f;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0f0f0f;
-    --ink: #f5f5f5;
-    --muted: #9ca3af;
-    --line: #2d2d2d;
-    --line-strong: #404040;
-    --panel: #1a1a1a;
-
-    --success: #22c55e;
-    --warning: #fbbf24;
-    --danger: #ef4444;
-
-    --accent-soft: #1a2e26;
-
-    /* Game background (required by the brand-tokens check) */
-    --bg: #0f0f0f;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #2b2130;
+    --paper: #2b2130;
+    --panel: #382b3a;
+    --ink: #fff3ea;
+    --muted: #cbb3b8;
+    --line: #5a4657;
+    --success: #6cce96;
+    --warning: #f0ae45;
+    --danger: #ff93a6;
+    --accent: #ff93a6;
+    --accent-soft: #54303f;
   }
 }
 
-/* Games are fullscreen — no document scroll, no text selection */
-html {
-  height: 100%;
-  overflow: hidden;
-}
-
-body {
-  margin: 0;
-  height: 100dvh;
-  overflow: hidden;
-  background: var(--paper);
-  color: var(--ink);
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-  touch-action: pan-x pan-y;
-}
-
-#root {
-  height: 100%;
-  overflow: hidden;
-}
-
-/* Mobile app frame: keep browser zoom and page overflow out of app gestures. */
 @layer base {
   html,
   body,
   #root {
+    height: 100%;
     min-width: 0;
     max-width: 100%;
-    overflow-x: clip;
+    overflow: hidden;
     touch-action: pan-x pan-y;
+  }
+
+  body {
+    margin: 0;
+    height: 100dvh;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/*
+ * On an iPhone or iPad opened from the Home Screen, the shell's own height can
+ * put the top bar under the clock and leave a blank strip below. So the shell
+ * fills the space it is given and keeps clear of the clock, notch and home bar.
+ */
+@layer utilities {
+  #root > div:first-of-type {
+    height: auto;
+    width: auto;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  #root > div:first-of-type > div:first-child {
+    padding-top: env(safe-area-inset-top, 0px);
   }
 }
